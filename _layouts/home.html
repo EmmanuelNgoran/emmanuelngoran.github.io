@@ -1,0 +1,143 @@
+---
+layout: default
+---
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+  <!-- Hero Section -->
+  <section class="text-center py-16 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg mb-12">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+        {{ site.title }}
+      </h1>
+      <p class="text-xl text-gray-600 mb-6">{{ site.description }}</p>
+      <div class="flex justify-center items-center space-x-6 text-sm text-gray-500">
+        <span class="flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          {{ site.author.bio }}
+        </span>
+        <span class="flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+          </svg>
+          {{ site.author.location }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold mb-6 text-center">What You'll Find Here</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <div class="text-blue-600 mb-4">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Programming</h3>
+        <p class="text-gray-600">Tutorials, debugging stories, framework comparisons, and code adventures from the trenches.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <div class="text-green-600 mb-4">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Personal Growth</h3>
+        <p class="text-gray-600">Career journey, learning experiences, and lessons from building projects and communities.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <div class="text-purple-600 mb-4">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 4a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V8zm8 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V8zm0 4a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1v-2z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Life & Tech</h3>
+        <p class="text-gray-600">Productivity tips, remote work insights, and finding balance in the digital age.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Posts -->
+  <section>
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-3xl font-bold">Latest Posts</h2>
+      <a href="{{ '/blog/' | relative_url }}" class="text-blue-600 hover:text-blue-800 font-medium">
+        View all posts →
+      </a>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for post in site.posts limit: 6 %}
+        <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+          <div class="p-6">
+            <!-- Post categories -->
+            {% if post.categories.size > 0 %}
+              <div class="flex flex-wrap gap-1 mb-3">
+                {% for category in post.categories %}
+                  <span class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">{{ category }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            
+            <h3 class="text-xl font-bold mb-2 line-clamp-2">
+              <a href="{{ post.url | relative_url }}" class="text-gray-900 hover:text-blue-600 transition-colors">
+                {{ post.title }}
+              </a>
+            </h3>
+            
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">{{ post.excerpt | strip_html | truncate: 120 }}</p>
+            
+            <!-- Tags -->
+            {% if post.tags.size > 0 %}
+              <div class="flex flex-wrap gap-1 mb-4">
+                {% for tag in post.tags limit: 3 %}
+                  <span class="text-xs px-2 py-1 bg-blue-50 text-blue-600 rounded-full">#{{ tag }}</span>
+                {% endfor %}
+                {% if post.tags.size > 3 %}
+                  <span class="text-xs text-gray-500">+{{ post.tags.size | minus: 3 }} more</span>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            <div class="flex items-center justify-between">
+              <time class="text-sm text-gray-500">{{ post.date | date: "%b %-d, %Y" }}</time>
+              <a href="{{ post.url | relative_url }}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                Read more →
+              </a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Newsletter/Connect Section -->
+  <section class="mt-16 bg-gray-50 rounded-lg p-8 text-center">
+    <h2 class="text-2xl font-bold mb-4">Let's Stay Connected!</h2>
+    <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+      Enjoyed what you read? I share weekly insights about programming, career growth, and life lessons. 
+      Plus, you'll get early access to new posts and exclusive content.
+    </p>
+    <div class="flex justify-center space-x-4">
+      {% if site.github_username %}
+        <a href="https://github.com/{{ site.github_username }}" class="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+          Follow on GitHub
+        </a>
+      {% endif %}
+      {% if site.twitter_username %}
+        <a href="https://twitter.com/{{ site.twitter_username }}" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+          Follow on Twitter
+        </a>
+      {% endif %}
+      {% if site.linkedin_username %}
+        <a href="https://linkedin.com/in/{{ site.linkedin_username }}" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors">
+          Connect on LinkedIn
+        </a>
+      {% endif %}
+    </div>
+  </section>
+</div>
