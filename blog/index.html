@@ -1,0 +1,58 @@
+---
+layout: default
+title: Articles
+description: Les versions longues de ce que je partage sur LinkedIn, sur le machine learning, le data engineering et la finance.
+scripts: [/assets/js/blog.js]
+---
+<div class="wrap page with-aside">
+  <div class="main-col">
+    <div class="page-head">
+      <p class="eyebrow">{{ site.posts.size }} article{% if site.posts.size > 1 %}s{% endif %}</p>
+      <h1>Articles</h1>
+      <p class="lead">{{ page.description }}</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrer par catégorie">
+      <button type="button" class="filter" data-filter="" aria-pressed="true">Tous<span class="count">{{ site.posts.size }}</span></button>
+      {%- for c in site.categories_list %}
+      {%- assign n = site.posts | where: "category", c | size %}
+      <button type="button" class="filter" data-filter="{{ c }}" aria-pressed="false">{{ c }}<span class="count">{{ n }}</span></button>
+      {%- endfor %}
+    </div>
+
+    <label class="sr-only" for="recherche">Rechercher un article</label>
+    <input class="search" id="recherche" type="search" placeholder="Rechercher un article…" autocomplete="off">
+
+    {%- if site.posts.size == 0 %}
+    <p class="empty">Le premier article arrive bientôt.</p>
+    {%- endif %}
+
+    {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+    {%- for y in years %}
+    <section class="year-group">
+      <h2>{{ y.name }}</h2>
+      <ul class="post-list">
+        {%- for post in y.items %}{% include post-row.html post=post big=true filterable=true %}{% endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+    <p class="empty no-results" id="aucun">Aucun article ne correspond.</p>
+  </div>
+
+  <aside aria-label="À propos de l'auteur">
+    <div class="card side-card">
+      <h2>À propos de moi</h2>
+      <picture>
+        <source srcset="{{ site.author.photo_webp | relative_url }}" type="image/webp">
+        <img src="{{ site.author.photo | relative_url }}" alt="Portrait d'Emmanuel N'Goran" width="480" height="480" loading="lazy">
+      </picture>
+      <p>Je suis <strong>Emmanuel N'Goran</strong>, data scientist chez AppOX, à Québec. J'écris sur le machine learning, les données et la finance.</p>
+      <p><a href="{{ '/a-propos/' | relative_url }}">En savoir plus →</a></p>
+    </div>
+    <div class="card side-card">
+      <h2>Aussi sur LinkedIn</h2>
+      <p style="margin: 0 0 12px">Les résumés et les discussions autour de chaque article.</p>
+      <a class="btn" href="{{ site.social.linkedin }}">Me suivre</a>
+    </div>
+  </aside>
+</div>

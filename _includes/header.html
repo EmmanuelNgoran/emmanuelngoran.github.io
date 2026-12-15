@@ -1,29 +1,18 @@
-<header class="bg-white shadow-sm">
-  <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-    <a href="{{ '/' | relative_url }}" class="text-2xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
-      {{ site.title }}
-    </a>
-    
-    <ul class="flex space-x-6">
-      <li><a href="{{ '/' | relative_url }}" class="hover:text-blue-600 transition-colors">Home</a></li>
-      <li><a href="{{ '/blog/' | relative_url }}" class="hover:text-blue-600 transition-colors">Blog</a></li>
-      <li><a href="{{ '/about/' | relative_url }}" class="hover:text-blue-600 transition-colors">About</a></li>
-      <li class="relative group">
-        <a href="#" class="hover:text-blue-600 transition-colors flex items-center">
-          Categories 
-          <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
-          </svg>
-        </a>
-        <div class="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-          <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50 rounded-t-lg">Programming</a>
-          <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50">Personal Growth</a>
-          <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50">Life & Tech</a>
-          <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50 rounded-b-lg">Open Source</a>
-        </div>
-      </li>
-      <li><a href="{{ '/tags/' | relative_url }}" class="hover:text-blue-600 transition-colors">Tags</a></li>
-      <li><a href="{{ '/contact/' | relative_url }}" class="hover:text-blue-600 transition-colors">Contact</a></li>
-    </ul>
-  </nav>
+{%- assign path = page.url -%}
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="{{ '/blog/' | relative_url }}"{% if path contains '/blog/' %} aria-current="page"{% endif %}>Articles</a>
+      <a href="{{ '/projets/' | relative_url }}"{% if path == '/projets/' %} aria-current="page"{% endif %}>Projets</a>
+      <a href="{{ '/art/' | relative_url }}"{% if path == '/art/' %} aria-current="page"{% endif %}>Art</a>
+      <a href="{{ '/a-propos/' | relative_url }}"{% if path == '/a-propos/' %} aria-current="page"{% endif %}>À propos</a>
+      <span class="social">
+        <a href="{{ site.social.github }}" aria-label="GitHub" rel="me">{% include icons.html name="github" %}</a>
+        <a href="{{ site.social.linkedin }}" aria-label="LinkedIn" rel="me">{% include icons.html name="linkedin" %}</a>
+        <a href="{{ '/feed.xml' | relative_url }}" aria-label="Flux RSS">{% include icons.html name="rss" %}</a>
+      </span>
+    </nav>
+  </div>
 </header>

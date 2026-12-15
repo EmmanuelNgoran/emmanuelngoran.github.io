@@ -1,0 +1,30 @@
+experience:
+  - when: déc. 2024 – auj.
+    title: Data Scientist · AppOX
+    detail: "Mandat dans le secteur public de la santé : modèles de ML, pipelines MLOps sur Databricks, KPI et tableaux de bord Power BI."
+  - when: 2021 – 2024
+    title: Analyste-développeur, machine learning · Université Laval
+    detail: Recommandation d'offres en deep learning, classifieurs pour le recrutement, pipelines ETL et API REST.
+  - when: "2021"
+    title: Stagiaire IA, NLP · Université Laval
+    detail: Résumé automatique d'offres d'emploi avec des transformeurs (BERT, CamemBERT, Pegasus).
+
+education:
+  - when: 2020 – 2021
+    title: M.Sc. en intelligence artificielle · Université Laval
+    detail: Apprentissage profond, techniques avancées d'IA, analyse de données massives.
+  - when: 2015 – 2018
+    title: B.Sc. en informatique · Université de Bangalore
+    detail: Programmation, algorithmes, développement logiciel.
+
+certifications:
+  - when: Databricks
+    title: Databricks Certified Machine Learning Associate
+  - when: "2025"
+    title: "Power BI avancé : l'analyse de données avec DAX"
+    detail: LinkedIn Learning
+  - when: "2022"
+    title: AWS Machine Learning Foundations
+    detail: Udacity
+
+tools: [Python, SQL, Databricks, PyTorch, scikit-learn, pandas, Hugging Face, Power BI, SQL Server, Git, MLOps]

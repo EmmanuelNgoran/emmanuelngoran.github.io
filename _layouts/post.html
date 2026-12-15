@@ -1,29 +1,59 @@
 ---
 layout: default
 ---
-
-<article class="max-w-4xl mx-auto px-4 py-8">
-  <header class="mb-8">
-    <h1 class="text-4xl font-bold mb-4">{{ page.title }}</h1>
-    <div class="flex items-center text-gray-600 mb-4">
-      <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{ page.date | date: "%B %-d, %Y" }}
-      </time>
-      {% if page.author %}
-        <span class="mx-2">•</span>
-        <span>{{ page.author }}</span>
-      {% endif %}
-    </div>
-    {% if page.tags.size > 0 %}
-      <div class="flex flex-wrap gap-2">
-        {% for tag in page.tags %}
-          <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{{ tag }}</span>
-        {% endfor %}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: site.words_per_minute | plus: 1 -%}
+{%- assign cat = page.category | default: "Essais" -%}
+<div class="wrap-narrow page">
+  <article>
+    <header class="post-head">
+      <div class="meta">
+        <span class="badge"><time datetime="{{ page.date | date_to_xmlschema }}">{% include date-fr.html date=page.date %}</time></span>
+        <a class="tag" href="{{ '/blog/' | relative_url }}?categorie={{ cat | uri_escape }}">{{ cat }}</a>
+        <span>{{ minutes }} min de lecture</span>
       </div>
-    {% endif %}
-  </header>
+      <h1>{{ page.title }}</h1>
+      {%- if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+    </header>
 
-  <div class="prose prose-lg max-w-none post-content">
-    {{ content }}
-  </div>
-</article>
+    {%- if page.image %}
+    <figure class="post-cover"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}"></figure>
+    {%- endif %}
+
+    {%- if page.toc %}
+    <nav class="card toc" id="toc" aria-labelledby="toc-title" hidden>
+      <h2 id="toc-title">Sommaire</h2>
+      <ol></ol>
+    </nav>
+    {%- endif %}
+
+    <div class="prose" id="article">
+{{ content }}
+    </div>
+  </article>
+
+  <section class="linkedin-box" aria-label="Discussion">
+    <div><strong>La discussion se passe sur LinkedIn</strong><span>{% if page.linkedin %}Le résumé de cet article et les commentaires.{% else %}Retrouvez mes publications et réagissez-y sur LinkedIn.{% endif %}</span></div>
+    <a class="btn btn-sky" href="{{ page.linkedin | default: site.social.linkedin }}">{% if page.linkedin %}Commenter sur LinkedIn{% else %}Me suivre sur LinkedIn{% endif %}</a>
+  </section>
+
+  {%- if page.previous or page.next %}
+  <nav class="pager" aria-label="Articles voisins">
+    {%- if page.previous %}<a class="card" href="{{ page.previous.url | relative_url }}"><small>← Précédent</small><span>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+    {%- if page.next %}<a class="card next" href="{{ page.next.url | relative_url }}"><small>Suivant →</small><span>{{ page.next.title }}</span></a>{% endif %}
+  </nav>
+  {%- endif %}
+
+  {%- assign related = site.posts | where: "category", cat | where_exp: "p", "p.url != page.url" -%}
+  {%- if related.size > 0 %}
+  <section class="related">
+    <h2>Autres articles · {{ cat }}</h2>
+    <div class="post-list">
+      {%- for p in related limit: 3 %}
+      <a class="card" href="{{ p.url | relative_url }}"><span class="badge">{% include date-fr.html date=p.date %}</span><span>{{ p.title }}</span></a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>
+<script src="{{ '/assets/js/toc.js' | relative_url }}" defer></script>

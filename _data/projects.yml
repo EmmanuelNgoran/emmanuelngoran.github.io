@@ -1,0 +1,67 @@
+# Projets affichés sur /projets/ (et sur l'accueil quand featured: true).
+# Champs : name, glyph, year, context, tech, description, featured, links [{label, url}]
+- section: Machine learning
+  items:
+    - name: Recommandation d'offres d'emploi
+      glyph: "⇄"
+      year: 2021–2024
+      context: Université Laval
+      tech: Python · PyTorch
+      tag: Deep learning
+      featured: true
+      description: >-
+        Système de recommandation en deep learning qui associe les candidats aux offres
+        pertinentes, sur la plateforme de carrière de l'Université Laval (plus de 13 000 employeurs).
+    - name: Optimisation du recrutement
+      glyph: "ƒ(x)"
+      year: 2021–2024
+      context: Université Laval
+      tech: scikit-learn
+      description: >-
+        Classifieurs prédictifs, validés par validation croisée, pour profiler les candidatures
+        et identifier les facteurs clés de réussite.
+    - name: Résumé automatique d'offres d'emploi
+      glyph: "¶"
+      year: "2021"
+      context: Stage IA · NLP
+      tech: Hugging Face · BERT · Pegasus
+      description: >-
+        Modèle de deep learning qui résume automatiquement les offres d'emploi, avec une
+        interface web pour l'équipe de conseillers.
+    - name: Détecteur de langue des signes
+      glyph: "✋"
+      year: 2020–2021
+      context: M.Sc. IA
+      tech: Vision par ordinateur
+      description: Programme de vision par ordinateur qui traduit des séquences de signes de la main en texte.
+    - name: Popularité d'articles de presse
+      glyph: "▲"
+      year: 2020–2021
+      context: M.Sc. IA
+      tech: NLP · SQL
+      description: >-
+        Modèle statistique qui prédit la popularité des articles de Capitales Médias (Québec)
+        avant leur publication.
+
+- section: Data engineering et MLOps
+  items:
+    - name: Pipelines ML reproductibles
+      glyph: "{ }"
+      year: "2025"
+      context: AppOX · secteur public
+      tech: Databricks · Git · Power BI
+      tag: MLOps
+      featured: true
+      description: >-
+        Pipelines de données versionnés sur Databricks selon les pratiques MLOps, et tableaux
+        de bord Power BI pour les unités d'affaires.
+    - name: ETL d'offres d'emploi
+      glyph: "⇣"
+      year: 2021–2024
+      context: Université Laval
+      tech: Python · SQL Server
+      description: Pipelines ETL qui collectent, nettoient et traitent les offres d'emploi de plusieurs sources.
+
+- section: Finance
+  empty: Les projets en finance arrivent bientôt.
+  items: []

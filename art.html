@@ -1,0 +1,25 @@
+---
+layout: page
+title: Art
+permalink: /art/
+description: Dessins, photos et art génératif. Le côté moins rationnel.
+---
+<div class="stack">
+  <div class="page-head">
+    <p class="eyebrow">Galerie</p>
+    <h1>Art</h1>
+    <p class="lead">{{ page.description }}</p>
+  </div>
+  {%- if site.data.art.size > 0 %}
+  <div class="art-grid">
+    {%- for a in site.data.art %}
+    <a href="{{ a.image | relative_url }}"><img src="{{ a.image | relative_url }}" alt="{{ a.title }}" loading="lazy"></a>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <div class="empty coming-soon">
+    <div class="big">Bientôt</div>
+    <p style="margin:6px 0 0">Aucune œuvre publiée pour l'instant.</p>
+  </div>
+  {%- endif %}
+</div>

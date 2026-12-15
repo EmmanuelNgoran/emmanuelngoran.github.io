@@ -1,0 +1,8 @@
+{%- assign m = include.date | date: "%-m" | plus: 0 -%}
+{%- assign mois = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+{%- assign mois_long = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign idx = m | minus: 1 -%}
+{%- if include.format == "long" -%}{{ include.date | date: "%-d" }} {{ mois_long[idx] }} {{ include.date | date: "%Y" }}
+{%- elsif include.format == "short" -%}{{ include.date | date: "%-d" }} {{ mois[idx] }}
+{%- else -%}{{ include.date | date: "%-d" }} {{ mois[idx] }} {{ include.date | date: "%Y" }}
+{%- endif -%}

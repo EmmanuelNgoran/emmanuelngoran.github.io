@@ -1,0 +1,51 @@
+---
+layout: page
+title: À propos
+permalink: /a-propos/
+description: Emmanuel N'Goran, data scientist à Québec, certifié Databricks Machine Learning Associate.
+---
+{%- assign d = site.data.about -%}
+<div class="stack">
+  <section class="about-top">
+    <div class="intro">
+      <p class="eyebrow muted" style="margin:0;color:var(--soft)">À propos</p>
+      <h1>{{ site.author.name }}</h1>
+      <p class="lead">Data scientist à Québec, certifié Databricks Machine Learning Associate. Je conçois des modèles de machine learning et l'infrastructure de données qui les rend fiables, surtout pour le secteur public et la santé.</p>
+      <dl class="card facts">
+        <div><dt>Actuellement</dt><dd>Data Scientist chez AppOX</dd></div>
+        <div><dt>Basé à</dt><dd>{{ site.author.location }}</dd></div>
+        <div><dt>Sujets</dt><dd>Machine learning, data engineering, finance</dd></div>
+        {%- if site.author.email != "" %}<div><dt>Courriel</dt><dd><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></dd></div>{% endif %}
+        <div><dt>Ailleurs</dt><dd><a href="{{ site.social.github }}" rel="me">GitHub</a> · <a href="{{ site.social.linkedin }}" rel="me">LinkedIn</a></dd></div>
+      </dl>
+    </div>
+    <picture>
+      <source srcset="{{ site.author.photo_webp | relative_url }}" type="image/webp">
+      <img src="{{ site.author.photo | relative_url }}" alt="Portrait d'Emmanuel N'Goran" width="480" height="480">
+    </picture>
+  </section>
+
+  <section class="prose" style="max-width:760px" aria-labelledby="parcours">
+    <h2 id="parcours" class="sec-title" style="margin-top:0">Mon parcours</h2>
+    <p>Après un baccalauréat en informatique à l'Université de Bangalore, j'ai fait une maîtrise en intelligence artificielle à l'Université Laval. J'ai commencé par le traitement du langage naturel, avec un stage sur le résumé automatique d'offres d'emploi, puis j'ai passé plus de trois ans à concevoir des solutions de machine learning pour la plateforme de carrière de l'université.</p>
+    <p>Depuis décembre 2024, je suis data scientist chez AppOX, en mandat dans le secteur public de la santé. J'y déploie des modèles, je construis des pipelines MLOps sur Databricks et je livre des tableaux de bord Power BI.</p>
+    <p>Ce blog regroupe mes articles longs. J'en publie des versions courtes sur LinkedIn.</p>
+  </section>
+
+  {%- assign blocks = "experience:Expérience,education:Formation,certifications:Certifications" | split: "," %}
+  {%- for b in blocks %}{% assign kv = b | split: ":" %}{% assign key = kv[0] %}{% assign rows = d[key] %}
+  <section aria-labelledby="{{ kv[0] }}">
+    <h2 class="sec-title" id="{{ kv[0] }}">{{ kv[1] }}</h2>
+    <div class="timeline">
+      {%- for r in rows %}
+      <div class="card"><span class="badge">{{ r.when }}</span><span class="what"><strong>{{ r.title }}</strong>{% if r.detail %}<span>{{ r.detail }}</span>{% endif %}</span></div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+
+  <section aria-labelledby="outils">
+    <h2 class="sec-title" id="outils">Outils du quotidien</h2>
+    <div class="chips">{% for t in d.tools %}<span>{{ t }}</span>{% endfor %}</div>
+  </section>
+</div>

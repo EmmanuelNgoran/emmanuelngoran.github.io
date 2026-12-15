@@ -1,29 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<html lang="{{ site.lang | default: 'fr' }}">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
-  
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-  
-  {% feed_meta %}
-  {% seo %}
+{% include head.html %}
 </head>
-
-<body class="bg-gray-50 text-gray-900">
-  <div class="min-h-screen flex flex-col">
-    {% include header.html %}
-    
-    <main class="flex-grow">
-      {{ content }}
-    </main>
-    
-    {% include footer.html %}
-  </div>
+<body>
+{% include header.html %}
+<main id="contenu">
+{{ content }}
+</main>
+{% include footer.html %}
+{%- if page.scripts %}{% for s in page.scripts %}
+<script src="{{ s | relative_url }}" defer></script>{% endfor %}{% endif %}
 </body>
 </html>
