@@ -1,0 +1,14 @@
+{%- assign p = include.post -%}
+<li{% if include.filterable %} data-category="{{ p.category | default: 'Essais' }}" data-search="{{ p.title | append: ' ' | append: p.description | downcase | escape }}"{% endif %}>
+  <a class="card post-row{% if include.big %} big{% endif %}" href="{{ p.url | relative_url }}">
+    <span class="glyph" aria-hidden="true">{% include glyph.html post=p %}</span>
+    <span class="info">
+      <span class="title">{{ p.title }}</span>
+      <span class="meta">
+        <span class="badge"><time datetime="{{ p.date | date_to_xmlschema }}">{% if include.big %}{% include date-fr.html date=p.date format="short" %}{% else %}{% include date-fr.html date=p.date %}{% endif %}</time></span>
+        <span class="tag">{{ p.category | default: "Essais" }}</span>
+      </span>
+      {%- if include.big and p.description %}<span class="dek">{{ p.description }}</span>{% endif %}
+    </span>
+  </a>
+</li>

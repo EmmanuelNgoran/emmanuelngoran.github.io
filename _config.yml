@@ -1,55 +1,67 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-#
-# If you need help with YAML syntax, here are some quick references for you: 
-# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
-# https://learnxinyminutes.com/docs/yaml/
-#
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
+# Configuration du blog d'Emmanuel N'Goran
+# Après une modification de ce fichier, redémarrer `bundle exec jekyll serve`.
 
-title: Programming Mastery
-email: your-email@example.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
-show_excerpts: true
-# Build settings
-theme: minima
+title: "Emmanuel N'Goran"
+tagline: "Data Scientist · Databricks Certified ML Associate"
+description: >-
+  Blog d'Emmanuel N'Goran, data scientist à Québec : machine learning,
+  data engineering et finance. Les articles complets ici, les résumés sur LinkedIn.
+lang: fr-CA
+locale: fr_CA
+timezone: America/Toronto
+url: "https://emmanuelngoran.github.io"
+baseurl: ""
+
+author:
+  name: "Emmanuel N'Goran"
+  role: "Data Scientist"
+  location: "Québec, Canada"
+  photo: /assets/img/emmanuel-ngoran.jpg
+  photo_webp: /assets/img/emmanuel-ngoran.webp
+  # Laisser vide pour ne pas afficher de courriel sur le site.
+  email: ""
+
+social:
+  github: "https://github.com/EmmanuelNgoran"
+  linkedin: "https://www.linkedin.com/in/emmanuelngoran/"
+
+# Catégories d'articles (l'ordre est celui des filtres de la page Articles).
+categories_list:
+  - Machine learning
+  - Data engineering
+  - Finance
+  - Essais
+
+# Articles
+permalink: /blog/:year/:month/:title/
+excerpt_separator: "<!--more-->"
+words_per_minute: 200
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      toc: true
+
+# Build
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  smart_quotes: ["lsquo", "rsquo", "laquo", "raquo"]
+
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .github/

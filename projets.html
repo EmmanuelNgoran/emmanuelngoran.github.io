@@ -1,0 +1,38 @@
+---
+layout: page
+title: Projets
+permalink: /projets/
+description: Ce que je construis, ce que j'ai livré, et ce qui est encore dans un notebook.
+---
+<div class="stack">
+  <div class="page-head">
+    <p class="eyebrow">Machine learning · Données · Finance</p>
+    <h1>Projets</h1>
+    <p class="lead">{{ page.description }}</p>
+  </div>
+
+  {%- for group in site.data.projects %}
+  <section aria-labelledby="{{ group.section | slugify }}">
+    <h2 class="sec-title" id="{{ group.section | slugify }}">{{ group.section }}</h2>
+    {%- if group.items.size == 0 %}
+    <p class="empty">{{ group.empty | default: "Bientôt." }}</p>
+    {%- else %}
+    <div class="projects">
+      {%- for p in group.items %}
+      <article class="card project" id="{{ p.name | slugify }}">
+        <div class="glyph" aria-hidden="true">{{ p.glyph }}</div>
+        <div class="info">
+          <h3>{{ p.name }}</h3>
+          <div class="meta"><span class="badge">{{ p.year }}</span>{% if p.context %}<span class="tag">{{ p.context }}</span>{% endif %}<span class="tag">{{ p.tech }}</span></div>
+          <p>{{ p.description }}</p>
+          {%- if p.links %}
+          <div class="links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }} →</a>{% endfor %}</div>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+</div>

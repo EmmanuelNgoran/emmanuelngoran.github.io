@@ -1,0 +1,7 @@
+{%- if include.post.glyph -%}{{ include.post.glyph }}
+{%- else -%}{%- case include.post.category -%}
+{%- when "Machine learning" -%}ƒ(x)
+{%- when "Data engineering" -%}{ }
+{%- when "Finance" -%}∑
+{%- else -%}¶
+{%- endcase -%}{%- endif -%}

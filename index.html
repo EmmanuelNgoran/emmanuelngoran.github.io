@@ -1,0 +1,58 @@
+---
+layout: default
+---
+<div class="wrap page stack">
+  <section class="card hero" aria-labelledby="nom">
+    <picture>
+      <source srcset="{{ site.author.photo_webp | relative_url }}" type="image/webp">
+      <img src="{{ site.author.photo | relative_url }}" alt="Portrait d'Emmanuel N'Goran" width="168" height="168">
+    </picture>
+    <div class="hero-body">
+      <h1 id="nom">{{ site.author.name }}</h1>
+      <p class="role">{{ site.tagline }}</p>
+      <p class="intro">Data scientist chez AppOX, à Québec. Je conçois et déploie des modèles de machine learning, et les pipelines Databricks qui les rendent reproductibles, pour le secteur public et la santé. Ici, j'écris les versions complètes de ce que je partage sur LinkedIn : ML, data engineering et finance.</p>
+      <div class="actions">
+        <a class="btn" href="{{ '/blog/' | relative_url }}">Lire les articles</a>
+        <a class="btn btn-light" href="{{ '/projets/' | relative_url }}">Voir les projets</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="projets-phares">
+    <div class="sec-head"><h2 id="projets-phares">Projets phares</h2><a href="{{ '/projets/' | relative_url }}">Tous les projets →</a></div>
+    <div class="grid-cards">
+      {%- for group in site.data.projects %}{% for p in group.items %}{% if p.featured %}
+      <a class="card feature" href="{{ '/projets/' | relative_url }}#{{ p.name | slugify }}">
+        <div class="art" aria-hidden="true">{{ p.glyph }}</div>
+        <div class="body">
+          <div class="meta"><span class="badge">{{ p.tag | default: group.section }}</span><span class="tag">{{ p.tech }}</span></div>
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.description }}</p>
+        </div>
+      </a>
+      {%- endif %}{% endfor %}{% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="recents">
+    <div class="sec-head"><h2 id="recents">Articles récents</h2><a href="{{ '/blog/' | relative_url }}">Tous les articles →</a></div>
+    {%- if site.posts.size > 0 %}
+    <ul class="post-list">
+      {%- for post in site.posts limit: 5 %}{% include post-row.html post=post %}{% endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty">Le premier article arrive bientôt.</p>
+    {%- endif %}
+  </section>
+
+  <section aria-labelledby="art">
+    <div class="sec-head"><h2 id="art">Art</h2><a href="{{ '/art/' | relative_url }}">Galerie →</a></div>
+    {%- if site.data.art.size > 0 %}
+    <div class="art-grid">
+      {%- for a in site.data.art limit: 4 %}<a href="{{ '/art/' | relative_url }}"><img src="{{ a.image | relative_url }}" alt="{{ a.title }}" loading="lazy"></a>{% endfor %}
+    </div>
+    {%- else %}
+    <p class="empty">Bientôt : dessins, photos et art génératif.</p>
+    {%- endif %}
+  </section>
+</div>

@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <div>{{ site.author.role }} · {{ site.author.location }}</div>
+    </div>
+    <div class="links">
+      <a href="{{ site.social.github }}" rel="me">GitHub</a>
+      <a href="{{ site.social.linkedin }}" rel="me">LinkedIn</a>
+      <a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a>
+    </div>
+    <div class="about">Machine learning, data engineering et finance. Les articles complets ici, les résumés sur LinkedIn.<br>© {{ 'now' | date: '%Y' }} {{ site.author.name }}</div>
+  </div>
+</footer>
