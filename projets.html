@@ -25,8 +25,8 @@ description: Ce que je construis, ce que j'ai livré, et ce qui est encore dans 
           <h3>{{ p.name }}</h3>
           <div class="meta"><span class="badge">{{ p.year }}</span>{% if p.context %}<span class="tag">{{ p.context }}</span>{% endif %}<span class="tag">{{ p.tech }}</span></div>
           <p>{{ p.description }}</p>
-          {%- if p.links %}
-          <div class="links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }} →</a>{% endfor %}</div>
+          {%- if p.article or p.links %}
+          <div class="links">{% if p.article %}<a href="{{ p.article | relative_url }}">Lire l'article →</a>{% endif %}{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }} →</a>{% endfor %}</div>
           {%- endif %}
         </div>
       </article>

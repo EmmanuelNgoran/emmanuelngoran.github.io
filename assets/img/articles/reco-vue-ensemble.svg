@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Vue d’ensemble du système de recommandation">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b3c92"/></marker></defs>
+<rect width="720" height="420" fill="#fefefe"/>
+<rect x="20" y="20" width="680" height="250" rx="6" fill="#eef3f9" stroke="#d5dde6"/>
+<text x="40" y="46" font-size="14" font-weight="600" fill="#2b3c92">CHAQUE JOUR · TRAITEMENT PAR LOTS SUR GPU</text>
+<g stroke="#d5dde6" fill="#fff"><rect x="40" y="68" width="196" height="64" rx="4"/><rect x="40" y="172" width="196" height="64" rx="4"/><rect x="500" y="122" width="180" height="64" rx="4"/></g>
+<rect x="275" y="122" width="170" height="64" rx="4" fill="#132c40"/>
+<g font-size="15" font-weight="600" fill="#111"><text x="56" y="96">Offres du jour</text><text x="56" y="200">Profils et CV</text><text x="516" y="150">Similarité + top 10</text></g>
+<g font-size="13" fill="#5f5f5f"><text x="56" y="117">publiées par les employeurs</text><text x="56" y="221">des étudiants et diplômés</text><text x="516" y="171">pour chaque offre</text></g>
+<text x="291" y="150" font-size="15" font-weight="600" fill="#fff">Encodeur PyTorch</text><text x="291" y="171" font-size="13" fill="#7fb2f0">texte → vecteur</text>
+<g stroke="#2b3c92" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M236 100H254V140H273"/><path d="M236 204H254V168H273"/><path d="M445 154H498"/><path d="M590 186V318"/><path d="M500 355H447"/><path d="M275 355H222"/></g>
+<text x="40" y="304" font-size="14" font-weight="600" fill="#2b3c92">APPLICATION WEB</text>
+<g stroke="#d5dde6" fill="#fff"><rect x="500" y="320" width="180" height="70" rx="4"/><rect x="40" y="320" width="180" height="70" rx="4"/></g>
+<rect x="275" y="320" width="170" height="70" rx="4" fill="#fff" stroke="#2a7ae2" stroke-width="2"/>
+<g font-size="15" font-weight="600" fill="#111"><text x="516" y="350">Base de données</text><text x="291" y="350">Portail employeur</text><text x="56" y="350">Employeur</text></g>
+<g font-size="13" fill="#5f5f5f"><text x="516" y="371">les recommandations</text><text x="291" y="371">10 profils par offre</text><text x="56" y="371">consulte et contacte</text></g>
+</svg>

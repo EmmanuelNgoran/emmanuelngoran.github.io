@@ -151,11 +151,12 @@ a.tag:hover { color: var(--ink); text-decoration: none; }
 .prose li { margin-bottom: 6px; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .prose blockquote { margin: 24px 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--indigo); color: var(--muted); font-style: italic; }
-.prose blockquote p:last-child { margin-bottom: 0; }
+.prose blockquote p:last-child, .prose blockquote ul:last-child { margin-bottom: 0; }
 .prose hr { border: 0; text-align: center; margin: 32px 0; }
 .prose hr::after { content: "* * *"; color: #9a9a9a; letter-spacing: .6em; }
 .prose img { margin: 24px auto; }
 .prose figure { margin: 28px 0; }
+.prose figure img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--card-line); background: var(--card); }
 .prose figcaption { text-align: center; color: var(--soft); font-size: 15px; margin-top: 8px; }
 .prose :not(pre) > code { background: var(--code-bg); border: 1px solid #e8e8e8; border-radius: 3px; padding: 1px 5px; font-family: var(--mono); font-size: .85em; }
 .prose pre { margin: 0 0 20px; background: var(--navy); color: #e6edf3; padding: 18px 20px; border-radius: 3px; overflow-x: auto; font-size: 14.5px; line-height: 1.6; }

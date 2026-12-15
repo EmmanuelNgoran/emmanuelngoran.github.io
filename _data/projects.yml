@@ -1,5 +1,5 @@
 # Projets affichés sur /projets/ (et sur l'accueil quand featured: true).
-# Champs : name, glyph, year, context, tech, description, featured, links [{label, url}]
+# Champs : name, glyph, year, context, tech, description, featured, article (URL d'un article), links [{label, url}]
 - section: Machine learning
   items:
     - name: Recommandation d'offres d'emploi
@@ -9,9 +9,11 @@
       tech: Python · PyTorch
       tag: Deep learning
       featured: true
+      article: /blog/2026/12/recommandation-emplois-apprentissage-par-contraste/
       description: >-
-        Système de recommandation en deep learning qui associe les candidats aux offres
-        pertinentes, sur la plateforme de carrière de l'Université Laval (plus de 13 000 employeurs).
+        Modèle PyTorch entraîné par contraste qui compare chaque jour, sur GPU, les nouvelles offres
+        aux profils et CV des étudiants. Les employeurs de la plateforme de carrière de l'Université
+        Laval voient les 10 meilleurs profils pour chaque offre dans leur portail.
     - name: Optimisation du recrutement
       glyph: "ƒ(x)"
       year: 2021–2024
@@ -52,15 +54,19 @@
       tech: Databricks · Git · Power BI
       tag: MLOps
       featured: true
+      article: /blog/2026/12/pipelines-ml-reproductibles-databricks/
       description: >-
-        Pipelines de données versionnés sur Databricks selon les pratiques MLOps, et tableaux
-        de bord Power BI pour les unités d'affaires.
+        Pipelines bronze, argent et or sur Databricks, code versionné dans Git, contrôles de qualité,
+        modèles suivis avec MLflow et indicateurs livrés dans Power BI pour les unités d'affaires.
     - name: ETL d'offres d'emploi
       glyph: "⇣"
       year: 2021–2024
       context: Université Laval
       tech: Python · SQL Server
-      description: Pipelines ETL qui collectent, nettoient et traitent les offres d'emploi de plusieurs sources.
+      article: /blog/2026/12/recommandation-emplois-apprentissage-par-contraste/
+      description: >-
+        Pipelines ETL qui collectent, nettoient et traitent les offres d'emploi de plusieurs sources.
+        Ils alimentent le moteur de recommandation.
 
 - section: Finance
   empty: Les projets en finance arrivent bientôt.

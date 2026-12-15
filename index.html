@@ -22,7 +22,8 @@ layout: default
     <div class="sec-head"><h2 id="projets-phares">Projets phares</h2><a href="{{ '/projets/' | relative_url }}">Tous les projets →</a></div>
     <div class="grid-cards">
       {%- for group in site.data.projects %}{% for p in group.items %}{% if p.featured %}
-      <a class="card feature" href="{{ '/projets/' | relative_url }}#{{ p.name | slugify }}">
+      {%- capture lien %}{% if p.article %}{{ p.article | relative_url }}{% else %}{{ '/projets/' | relative_url }}#{{ p.name | slugify }}{% endif %}{% endcapture %}
+      <a class="card feature" href="{{ lien }}">
         <div class="art" aria-hidden="true">{{ p.glyph }}</div>
         <div class="body">
           <div class="meta"><span class="badge">{{ p.tag | default: group.section }}</span><span class="tag">{{ p.tech }}</span></div>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Espace des vecteurs avant et après l’apprentissage par contraste">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b3c92"/></marker></defs>
+<rect width="720" height="340" fill="#fefefe"/>
+<g fill="#f8f8f8" stroke="#d5dde6"><rect x="20" y="40" width="330" height="240" rx="6"/><rect x="370" y="40" width="330" height="240" rx="6"/></g>
+<g font-size="15" font-weight="600" fill="#132c40"><text x="20" y="28">Avant l’entraînement</text><text x="370" y="28">Après l’entraînement</text></g>
+<g stroke="#2b3c92" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"><path d="M280 98L150 178"/><path d="M150 130L176 82"/><path d="M118 238L72 262"/></g>
+<g fill="#9aa5b1"><rect x="135" y="112" width="18" height="18" rx="3"/><rect x="113" y="226" width="18" height="18" rx="3"/><rect x="255" y="215" width="18" height="18" rx="3"/><rect x="620" y="72" width="18" height="18" rx="3"/><rect x="640" y="238" width="18" height="18" rx="3"/><rect x="400" y="246" width="18" height="18" rx="3"/></g>
+<g fill="#2a7ae2"><rect x="282" y="82" width="18" height="18" rx="3"/><rect x="498" y="140" width="18" height="18" rx="3"/></g>
+<g fill="#132c40"><circle cx="110" cy="190" r="11"/><circle cx="470" cy="160" r="11"/></g>
+<g font-size="13" fill="#424242"><text x="90" y="216">CV</text><text x="450" y="186">CV</text><text x="252" y="76">bonne offre</text><text x="520" y="136">bonne offre</text><text x="222" y="160">rapprocher</text><text x="156" y="76">éloigner</text><text x="30" y="270">éloigner</text></g>
+<g font-size="13" fill="#5f5f5f"><rect x="20" y="304" width="14" height="14" rx="7" fill="#132c40"/><text x="40" y="316">un CV</text><rect x="120" y="304" width="14" height="14" rx="3" fill="#2a7ae2"/><text x="140" y="316">l’offre qui lui correspond</text><rect x="330" y="304" width="14" height="14" rx="3" fill="#9aa5b1"/><text x="350" y="316">des offres qui ne lui correspondent pas</text></g>
+</svg>
